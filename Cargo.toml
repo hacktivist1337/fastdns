@@ -1,0 +1,17 @@
+[package]
+name = "fastdns"
+version = "1.0.0"
+authors = ["@hacktivist1337"]
+description = "Fast A/CNAME resolver with wildcard filtering"
+edition = "2021"
+
+[dependencies]
+tokio = { version = "~1.43", features = ["rt-multi-thread", "net", "sync", "time", "macros"] }
+socket2 = "0.5"
+rand = "0.8"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
